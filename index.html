@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Selamat Ulang Tahun</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #dbeafe, #bfdbfe);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 0 25px #93c5fd;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 48px;
+            color: #2563eb;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #93c5fd;
+            }
+
+            to {
+                text-shadow: 0 0 20px #2563eb;
+            }
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+            text-align: center;
+        }
+
+        .photo {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .photo img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 8px solid #93c5fd;
+            object-fit: cover;
+            box-shadow: 0 0 20px #60a5fa;
+        }
+
+        .btn {
+            display: block;
+            margin: 20px auto;
+            padding: 15px 40px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #60a5fa;
+            transform: scale(1.1);
+        }
+
+        .secret {
+            display: none;
+            background: #dbeafe;
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 20px;
+            animation: fade 1.5s;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .heart {
+            position: fixed;
+            color: #3b82f6;
+            font-size: 22px;
+            animation: fall 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10px;
+            }
+
+            100% {
+                top: 100vh;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confettiFall linear infinite;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- AUDIO -->
+    <audio id="musicAuto" loop>
+        <source src="rasyid/ultah.mp3" type="audio/mp3">
+    </audio>
+
+    <audio id="musicManual">
+        <source src="rasyid/laraku.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        for (let i = 0; i < 40; i++) {
+            let h = document.createElement("div");
+            h.className = "heart";
+            h.innerHTML = "💙";
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(h);
+        }
+        for (let i = 0; i < 100; i++) {
+            let c = document.createElement("div");
+            c.className = "confetti";
+            let colors = ["#2563eb", "#3b82f6", "#60a5fa", "#93c5fd", "#bfdbfe"];
+            c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            c.style.left = Math.random() * 100 + "vw";
+            c.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            c.style.width = (Math.random() * 10 + 5) + "px";
+            c.style.height = c.style.width;
+            document.body.appendChild(c);
+        }
+    </script>
+
+    <div class="container">
+        <h1>🎂 Selamat Ulang Tahun 🎂</h1>
+
+        <div class="photo">
+            <img src="mantan.jpg">
+        </div>
+
+        <p>
+            Di hari ulang tahunmu ini, aku cuma ingin mendoakan yang terbaik untukmu.
+            Semoga hidupmu selalu dipenuhi hal-hal baik dan kebahagiaan.
+        </p>
+
+        <p>
+            Walaupun kita sudah berjalan di jalan yang berbeda,
+            kenangan baik itu akan selalu punya tempat tersendiri.
+        </p>
+
+        <button class="btn" onclick="playManual()">🎧music🎧</button>
+        <button class="btn" onclick="showMessage()">💌Pesan💌</button>
+
+        <div id="msg" class="secret">
+            <p>
+                Semoga kamu selalu bahagia dan baik-baik saja.
+                Selamat ulang tahun 🤍
+            </p>
+        </div>
+
+        <div class="footer">
+            Dibuat untuk – 5 tahun yg_lalu 💙
+        </div>
+    </div>
+
+    <script>
+        function showMessage() {
+            document.getElementById("msg").style.display = "block";
+
+            let auto = document.getElementById("musicAuto");
+            let manual = document.getElementById("musicManual");
+
+            manual.pause();
+            manual.currentTime = 0;
+
+            auto.play();
+        }
+
+        function playManual() {
+            let auto = document.getElementById("musicAuto");
+            let manual = document.getElementById("musicManual");
+
+            auto.pause();
+            auto.currentTime = 0;
+
+            manual.play();
+        }
+    </script>
+
+
+</body>
+
+</html>
